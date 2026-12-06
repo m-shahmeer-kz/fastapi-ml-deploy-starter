@@ -28,6 +28,7 @@ Details: [`results/blind/`](results/blind/) (selection log, outcomes, strict res
 Version history: 1.0.0 → 1.0.1 fixed the 4 buyer-test bugs (full import scan of joblib files, input names from the first pipeline
 step, OpenMP library in the Docker image for XGBoost/LightGBM, model path) and was blind-tested; 1.0.2 adds a repeatable
 `--lib-version` and clearer guidance on ID columns, integer inputs and very old models (found in the blind test).
+1.0.3 stops treating scikit-learn's internal `_loss` module as user code (HistGradientBoosting models on Python 3.10, found by CI).
 
 ## What your agent does with it
 
