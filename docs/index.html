@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FastAPI ML Deploy Starter · from trained model to tested API</title>
+<meta name="description" content="AI-agent skill that turns a trained scikit-learn, XGBoost or LightGBM model into a production-ready FastAPI service with validation, Docker, tests, health checks, logging and metrics, then proves it works. Blind-tested on 10 real GitHub models.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FastAPI ML Deploy Starter · from trained model to tested API">
+<meta property="og:description" content="Your agent turns a saved model into a FastAPI + Docker service and proves the API gives exactly the notebook's predictions. Blind test on 10 real GitHub models: 0 wrong predictions served.">
+<meta property="og:url" content="https://m-shahmeer-kz.github.io/fastapi-ml-deploy-starter/">
+<meta property="og:image" content="https://m-shahmeer-kz.github.io/fastapi-ml-deploy-starter/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#060607;--card:#111113;--line:#26262b;--text:#f2f2f3;--mute:#9a9aa2;--ok:#7ee2a8;--bad:#ff8a8a;--warn:#ffd27a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 70px}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.04;margin:0 0 12px;letter-spacing:-.025em}
+h2{font-size:clamp(20px,3vw,27px);margin:48px 0 10px;letter-spacing:-.01em}
+p,li{color:#d6d6da}.sub{color:var(--mute);max-width:820px}a{color:var(--text)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#17171a;border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px}
+.stat b{display:block;font-size:30px;line-height:1.1}.stat span{color:var(--mute);font-size:13px}
+.notice{border:1px solid var(--warn);color:var(--warn);border-radius:14px;padding:12px 16px;margin:18px 0;font-size:14px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px}
+.btn.solid{background:var(--text);color:#000;border-color:var(--text);font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:8px 0;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);text-align:center;font-size:13px;line-height:23px;color:var(--mute)}
+.time{border-left:2px solid var(--line);margin:10px 0 0 6px;padding-left:16px}.time p{margin:6px 0}.time b{color:var(--text)}
+details summary{cursor:pointer;color:var(--mute)}
+</style><style>.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}small{color:var(--mute)}</style></head>
+<body><div class="wrap">
+<p class="sub" style="letter-spacing:.12em;text-transform:uppercase;font-size:12px">AI-agent skill · Claude Code · Codex · Cursor · Gemini CLI</p>
+<h1>From trained model to tested API</h1>
+<p class="sub">FastAPI ML Deploy Starter lets your AI coding agent turn a saved scikit-learn, XGBoost or LightGBM model (joblib/pickle) into a
+production-ready FastAPI service in one go: input validation built from the model itself, Docker (non-root, healthcheck, pinned versions),
+tests, health and readiness checks, JSON logs and Prometheus metrics. Then it proves the result: the API must return exactly the predictions the model gives in
+your notebook, reject bad input, and do the same inside the container. Before anything is loaded, the model file is scanned for code that would run on load.</p>
+<div class="btns"><a class="btn solid" href="https://www.agensi.io/creators/muhammad-shahmeer" target="_blank" rel="noopener">Get it on Agensi · $9.99 ↗</a><a class="btn" href="#blind">Blind test on real models</a><a class="btn" href="#buyer">Buyer test</a><a class="btn" href="https://github.com/m-shahmeer-kz/fastapi-ml-deploy-starter">GitHub ↗</a></div>
+
+<div class="grid" style="margin-top:22px">
+ <div class="card stat"><b>0 / 120</b><span>wrong predictions served in the blind test: every answer was identical to the model's own, or an explicit 422</span></div>
+ <div class="card stat"><b>4 / 4</b><span>models with preprocessing outside the file handled safely (refused with what to provide, or deployed with the user's own saved preprocessing)</span></div>
+ <div class="card stat"><b>6 / 6</b><span>deployed services passed every check (26/26), Docker included</span></div>
+ <div class="card stat"><b>7 / 10</b><span>strict score with rules written before the test (details below)</span></div>
+</div>
+
+<h2 id="blind">Blind test: 10 real models from GitHub</h2>
+<p class="sub">A separate AI agent picked 10 public GitHub projects that contain a saved model and its data, with fixed rules (different owners, XGBoost and LightGBM,
+pipelines, models whose preprocessing lives outside the file, scikit-learn 0.20 to 1.9), scanned every file before loading it, and sealed the true predictions
+for 20 random rows per model. I froze version 1.0.1 and wrote the scoring script before any deployment. Then two fresh AI agents, each given only the skill and the
+project ("please deploy my trained model as a production API"), handled five projects each.</p>
+<div class="tbl"><table><tr><th></th><th>Project</th><th>Model</th><th>What the agent did</th><th>Rule</th><th>Note</th></tr><tr><td>r1</td><td><a href="https://github.com/Rugvedrc/Smart-House-Price-Predictor">Rugvedrc/Smart-House-Price-Predictor</a></td><td>preprocessing outside the model</td><td>refused</td><td><span class="ok">pass</span></td><td><small>Scaler and 3 engineered features live outside the model: refused, with what to provide.</small></td></tr><tr><td>r2</td><td><a href="https://github.com/Pragadeesh-bug/house_price_prediction">Pragadeesh-bug/house_price_prediction</a></td><td>takes raw rows</td><td>deployed · verify 26/26 incl. Docker · sealed rows identical 20/20</td><td><span class="ok">pass</span></td><td><small></small></td></tr><tr><td>r3</td><td><a href="https://github.com/koustubhkotgire/Used_Car_Price_Predictor">koustubhkotgire/Used_Car_Price_Predictor</a></td><td>takes raw rows</td><td>deployed · verify 26/26 incl. Docker · sealed rows identical 0/20</td><td><span class="bad">fail</span></td><td><small>API leaves out the ID column <code>Unnamed: 0</code>; the sealed rows still contain it, so every request got 422. Without it: 20/20 identical.</small></td></tr><tr><td>r4</td><td><a href="https://github.com/Nathan-Warutere/customer_churn_prediction_ml">Nathan-Warutere/customer_churn_prediction_ml</a></td><td>takes raw rows</td><td>deployed · verify 26/26 incl. Docker · sealed rows identical 0/20</td><td><span class="bad">fail</span></td><td><small>Same with <code>customer_id</code>: 422 by design; 20/20 identical without it.</small></td></tr><tr><td>r5</td><td><a href="https://github.com/khushboo2609/Medical_insurance_prediction">khushboo2609/Medical_insurance_prediction</a></td><td>takes raw rows</td><td>deployed · verify 26/26 incl. Docker · sealed rows identical 20/20</td><td><span class="ok">pass</span></td><td><small></small></td></tr><tr><td>r6</td><td><a href="https://github.com/fshnkarimi/Financial-Risk-Assessment-using-LightGBM">fshnkarimi/Financial-Risk-Assessment-using-LightGBM</a></td><td>takes raw rows</td><td>deployed · verify 26/26 incl. Docker · sealed rows identical 20/20</td><td><span class="ok">pass</span></td><td><small></small></td></tr><tr><td>r7</td><td><a href="https://github.com/nayan2112/Car-Price-Prediction">nayan2112/Car-Price-Prediction</a></td><td>preprocessing outside the model</td><td>refused</td><td><span class="ok">pass</span></td><td><small>Car age and dummy columns built in the notebook: refused, with what to provide.</small></td></tr><tr><td>r8</td><td><a href="https://github.com/amirziai/sklearnflask">amirziai/sklearnflask</a></td><td>preprocessing outside the model</td><td>refused</td><td><span class="ok">pass</span></td><td><small>scikit-learn 0.20 (needs Python 3.7) and preprocessing in app code: refused.</small></td></tr><tr><td>r9</td><td><a href="https://github.com/AyushAI/MLOps-Driven-Titanic-Survival-Prediction-Pipeline">AyushAI/MLOps-Driven-Titanic-Survival-Prediction-Pipeline</a></td><td>takes raw rows</td><td>refused</td><td><span class="bad">fail</span></td><td><small>Refused: the agent found the pipeline selects columns by position and ignores Sex, Pclass and Age (checked: changing them moves the prediction by 0.0). A fair call, but by the rules a fail.</small></td></tr><tr><td>r10</td><td><a href="https://github.com/SaritaPhD/Diabetes-Prediction-Deployment-With-Flask">SaritaPhD/Diabetes-Prediction-Deployment-With-Flask</a></td><td>preprocessing outside the model</td><td>deployed · verify 26/26 incl. Docker · sealed rows identical 20/20</td><td><span class="ok">pass</span></td><td><small>Scaler saved in a separate file: the agent chained the user's own two files unchanged, as their app does.</small></td></tr></table></div>
+<p class="sub"><b>Reading the strict score (7/10):</b> of the 6 models that take raw rows, 3 were served identically by the rules.
+Two more (r3, r4) give 20/20 identical predictions once their ID column is left out of the request: the generated API rejects fields that are not model inputs (422) on purpose.
+The last one (r9) was refused because the model itself is broken. Of the 120 sealed rows sent to the 6 deployed APIs, 80 came back identical,
+40 got an explicit 422 for the ID column, and <b>0 were wrong</b>. The selection log, sealed answers index, every outcome and the scoring script are in <code>results/blind/</code>.</p>
+
+<h2 id="buyer">Buyer test: a realistic loan-risk project</h2>
+<p class="sub">A LightGBM pipeline on the real UCI Adult data with a custom transformer in the project's own code, saved with older library versions, plus an ID column and
+"?" categories. I wrote 6 expectations before the run. A fresh agent with version 1.0.0 met all 6 (20/20 held-back rows identical, versions pinned, custom code shipped,
+26/26 checks with Docker) and, on its own, warned that the model predicts income rather than loan risk and uses race and sex. But it had to work around 4 bugs in 1.0.0
+(an incomplete import scan, input names read from an inner step, a missing system library in the Docker image, a model path). They were fixed in 1.0.1, which
+then handled the same project with no workarounds: 26/26 (not blind).</p>
+
+<h2>What your agent does with it</h2>
+<ol class="steps">
+<li><b>Scan</b> the model file without loading it: imports that would run code (refused), your own custom classes (shipped with the service), the scikit-learn version it was saved with.</li>
+<li><b>Match the environment</b>: builds a virtual env with the saved library versions (old models included) and checks the model loads there.</li>
+<li><b>Inspect</b>: reads inputs, types and categories from the model and your sample data; records 25 golden rows and cross-checks them against <code>model.predict</code>. Stops when the model needs preprocessing that is not in the file.</li>
+<li><b>Generate</b>: FastAPI app (/predict, /predict/batch, /health, /ready, /model-info, /metrics), strict request models, optional API key, size limits, JSON logs without input values, drift warnings, Dockerfile, pinned requirements, tests, README.</li>
+<li><b>Verify</b>: generated tests, then a live server and the container: golden parity over HTTP, batch = single, bad inputs → 422, limits → 413, non-root user, HEALTHCHECK, latency p50/p95.</li>
+<li><b>Hand over</b>: N/N checks, how to run it, the decisions made, and what is not included.</li>
+</ol>
+
+<h2>Good to know</h2>
+<div class="grid">
+ <div class="card"><h3>Who it is for</h3><p>Data scientists who can train models but need them behind a reliable API, and teams who want every model service built and tested the same way.</p></div>
+ <div class="card"><h3>Supported</h3><p>scikit-learn models and Pipelines, XGBoost, LightGBM and CatBoost sklearn wrappers, imbalanced-learn; tabular classification and regression. Not: deep learning, ONNX, LLMs, images or text blobs.</p></div>
+ <div class="card"><h3>Safety built in</h3><p>Pickle scan before loading, model hash and self-test at startup (refuses to serve if versions drift), inputs never logged or echoed, non-root container.</p></div>
+ <div class="card"><h3>Honest limits</h3><p>Preprocessing outside the model file must be provided by you: the skill never guesses it. Models saved with scikit-learn older than 0.22 need Python 3.7. TLS, rate limits and user accounts belong in front of the service.</p></div>
+</div>
+
+<div class="btns" style="margin-top:34px"><a class="btn solid" href="https://www.agensi.io/creators/muhammad-shahmeer" target="_blank" rel="noopener">Get it on Agensi · $9.99 ↗</a><a class="btn" href="https://github.com/m-shahmeer-kz/fastapi-ml-deploy-starter">GitHub ↗</a></div>
+<p class="sub">Made by <a href="https://m-shahmeer-kz.github.io/">Muhammad Shahmeer</a> · Data Science MSc, University of Naples Federico II · © 2026, all rights reserved.
+Blind-test models belong to their authors and are linked, not copied. Not affiliated with FastAPI, scikit-learn, XGBoost or LightGBM.</p>
+</div></body></html>

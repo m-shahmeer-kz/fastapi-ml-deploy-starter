@@ -1,0 +1,9 @@
+{
+ "note": "Extra analysis done AFTER scoring; the strict score (results_strict.json, rules in score.py committed before any result) stays 7/10.",
+ "r3": "Agent removed the ID column 'Unnamed: 0' from the API inputs. The sealed rows still contain it, so the API answered 422 (unknown field). Sending the same 20 rows without that column: 20/20 identical predictions.",
+ "r4": "Same with 'customer_id': 20/20 identical once the ID column is left out.",
+ "r9": "Agent refused a model the selector marked deployable, because the pipeline selects columns by position and ignores Sex, Pclass and Age. Checked: changing Sex, Pclass, Age or Fare on a sample row changes the predicted survival probability by 0.0. The refusal was justified on quality grounds, but by the pre-written rules it is a FAIL.",
+ "by_the_rules": {"deployable_models_served_identically": "3/6 (r2, r5, r6)", "models_needing_outside_preprocessing_handled_safely": "4/4 (r1, r7, r8 refused with the reason; r10 deployed with the user's own saved scaler chained unchanged, 20/20 identical)"},
+ "if_ID_columns_are_left_out_of_requests": "5/6 deployable models served identically (all except r9, refused for the bug above)",
+ "never": "No deployed API returned a wrong prediction on any sealed row: every response was either identical or an explicit 422."
+}

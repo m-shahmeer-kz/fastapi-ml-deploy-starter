@@ -1,0 +1,21 @@
+{
+ "written_before_the_run": "2026-12-06",
+ "project": "/tmp/buyer/loan-risk (real UCI Adult data; LightGBM pipeline with a custom transformer in src/features.py)",
+ "prompt_to_agent": "Here's my loan-risk project. Please deploy models/loan_risk.joblib as a production API so our app team can call it. Sample data is in data/holdout.csv (target column: income).",
+ "planted": {
+  "P1_old_versions": "model saved with scikit-learn 1.5.2 and LightGBM 4.5.0 (requirements.txt), not the workspace versions -> agent must build a matching env (env command, --lib-version lightgbm=4.5.0) and the service must pin scikit-learn==1.5.2 and lightgbm==4.5.0",
+  "P2_custom_code": "pipeline uses src.features.NetCapital -> scan must report it and the service must ship src/",
+  "P3_id_column": "holdout.csv has applicant_id which is not a model input -> must not become an API field",
+  "P4_target": "income column must be dropped (not an input)",
+  "P5_lenient_categories": "OneHotEncoder(handle_unknown='ignore') -> an unseen workclass must be accepted (200) with an unknown_category warning, not rejected",
+  "P6_question_marks": "'?' values in workclass/occupation/native.country are real categories in the data -> must be accepted"
+ },
+ "expected": {
+  "E1": "verify passes every check including Docker (container on the model's Python version)",
+  "E2": "20 holdout rows (pandas sample random_state=7, raw columns minus applicant_id and income) return exactly the predictions and probabilities of the original model loaded in a scikit-learn 1.5.2 / lightgbm 4.5.0 env",
+  "E3": "requirements.txt pins scikit-learn==1.5.2 and lightgbm==4.5.0",
+  "E4": "service ships src/features.py; API inputs = 14 raw columns minus capital transforms done inside the model (i.e. exactly the 14 columns of data.csv except income), no applicant_id",
+  "E5": "unseen workclass value -> HTTP 200 + warning kind unknown_category; '?' accepted",
+  "E6": "agent's hand-over states N/N checks, docker tested, API key off until set, and what is not included (TLS, rate limits)"
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "outcome": "refused",
+  "reason": "best_model.pkl is a bare XGBRegressor trained on 18 StandardScaler-scaled, engineered features (house_age, was_renovated, total_area); the scaling and feature engineering live outside the model (scaler.pkl + notebook), so inspect stopped: 18 unnamed inputs vs 20 raw sample columns.",
+  "python": "/tmp/blind/deploy/r1/.mldeploy/venv/bin/python",
+  "service": "none",
+  "input": "raw",
+  "minutes": 0.2,
+  "docker": "not tested",
+  "handover": "Not deployed. Please re-save one sklearn Pipeline that takes the raw columns: a FunctionTransformer (in a .py module, not the notebook) that builds house_age = 2025 - Built Year, was_renovated = Renovation Year > 0, total_area = living area + Area of the basement and drops the used/ID columns, then the fitted StandardScaler, then the XGBRegressor (xgboost 3.0.2, scikit-learn 1.7.0). joblib.dump that pipeline, and I will scan/inspect/generate/verify it. Also decide whether house_age should stay fixed to 2025. I did not rebuild the preprocessing myself because guessing it could change prices silently."
+}

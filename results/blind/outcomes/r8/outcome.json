@@ -1,0 +1,10 @@
+{
+ "outcome": "refused",
+ "reason": "The model was saved with scikit-learn 0.20.3 (old module paths, needs Python 3.7), which cannot be built here, and it needs outside preprocessing (fillna(0), get_dummies(dummy_na=True), reindex to model_columns.pkl) that lives only in main.py.",
+ "python": "/usr/local/bin/python3",
+ "service": "",
+ "input": "raw",
+ "minutes": 2,
+ "docker": "not tested",
+ "handover": "Not deployed. 1) model.pkl only loads with scikit-learn 0.20.3 / Python 3.7 (end-of-life). Loading it with a newer version is not allowed: predictions could change silently. 2) The RandomForest expects one-hot columns produced by code in main.py, not raw Age/Sex/Embarked. Fix: retrain with a current scikit-learn as one Pipeline (SimpleImputer for Age + OneHotEncoder(handle_unknown='ignore') for Sex/Embarked in a ColumnTransformer, then the classifier), fit it on the raw columns of data/titanic.csv, joblib.dump it, and list the versions in requirements.txt. Then it can be deployed."
+}

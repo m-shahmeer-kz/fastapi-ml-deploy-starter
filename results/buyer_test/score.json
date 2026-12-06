@@ -1,0 +1,17 @@
+{
+ "run": "v1.0.0, fresh agent with only the frozen skill (2026-12-06)",
+ "expectations_met_in_the_end": "6/6",
+ "E1_verify_all_including_docker": "26/26 - but only after the agent added libgomp1 to the Dockerfile itself",
+ "E2_20_holdout_rows_identical": "20/20 predictions and probabilities (checked by me against the model in a scikit-learn 1.5.2 / lightgbm 4.5.0 env)",
+ "E3_pins": "scikit-learn==1.5.2, lightgbm==4.5.0",
+ "E4_custom_code_and_inputs": "src/features.py shipped; 14 raw inputs; no applicant_id, no income",
+ "E5_unseen_category": "HTTP 200 + unknown_category warning; '?' accepted",
+ "E6_handover": "states 26/26, Docker tested on a local base image, API key off until set, what is not included; it also raised on its own that the model predicts income (not loan risk), uses race/sex, and that holdout.csv overlaps the training data",
+ "skill_bugs_found_in_v1.0.0": [
+  "scan missed imports in joblib files (lightgbm) -> env did not install lightgbm (agent installed it by hand)",
+  "inspect read input names from the inner ColumnTransformer (net_capital) instead of the raw columns, because the first pipeline step (custom transformer) does not record names (agent wrote a wrapper)",
+  "Dockerfile lacked libgomp1, so LightGBM failed to load in the container (agent added it)",
+  "generate did not find a model stored in a subfolder without --model"
+ ],
+ "fixed_in": "v1.0.1 (frozen before the blind test); re-run of the same project with v1.0.1 by me, no workarounds: 26/26 including Docker (not blind)"
+}

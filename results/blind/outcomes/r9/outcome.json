@@ -1,0 +1,10 @@
+{
+ "outcome": "refused",
+ "reason": "The pipeline loads and inspect passes, but its ColumnTransformers use column positions that point at the wrong columns: it one-hot encodes Fare (220 seen values) and the scaler's slice(0,10) drops Sex, Pclass, Age, SibSp and Parch. So 5 of the 7 required API inputs have no effect (changing Sex or Pclass leaves the probability unchanged), and accuracy is 0.63 against a 0.59 majority baseline. It should not be served as is.",
+ "python": "/tmp/blind/deploy/r9/.mldeploy/venv/bin/python",
+ "service": "",
+ "input": "raw",
+ "minutes": 4,
+ "docker": "not tested",
+ "handover": "Not deployed. The model is technically servable (Python 3.11, sklearn 1.2.1 env and spec are ready in .mldeploy), but it has a bug: after trf1 the columns are reordered, so trf2's indices [1,6] encode Embarked and Fare instead of Sex and Embarked, and trf3 keeps only the first 10 columns. The model ignores Sex/Pclass/Age/SibSp/Parch. Fix: use column names instead of indices (e.g. one ColumnTransformer: impute+one-hot Sex/Embarked, impute+scale numeric), retrain, check accuracy and pickle/joblib the Pipeline again. Then it can be deployed with these 7 raw inputs in one go."
+}

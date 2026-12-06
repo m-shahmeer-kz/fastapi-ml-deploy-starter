@@ -1,0 +1,138 @@
+{
+ "summary": {
+  "total": 10,
+  "pass": 7,
+  "raw": 3,
+  "raw_total": 6,
+  "needs_preprocessing": 4,
+  "needs_preprocessing_total": 4
+ },
+ "results": [
+  {
+   "id": "r1",
+   "repo": "https://github.com/Rugvedrc/Smart-House-Price-Predictor",
+   "deployability": "needs_preprocessing",
+   "outcome": "refused",
+   "reason": "best_model.pkl is a bare XGBRegressor trained on 18 StandardScaler-scaled, engineered features (house_age, was_renovated, total_area); the scaling and feature engineering live outside the model (scaler.pkl + notebook), so inspect stopped: 18 unnamed inputs vs 20 raw sample columns.",
+   "minutes": 0.2,
+   "pass": true
+  },
+  {
+   "id": "r2",
+   "repo": "https://github.com/Pragadeesh-bug/house_price_prediction",
+   "deployability": "raw",
+   "outcome": "deployed",
+   "reason": "XGBRegressor trained directly on the 6 raw DataFrame columns (no preprocessing needed); xgboost 3.4.1 read from the saved booster and pinned, 26/26 verify checks passed locally and in Docker.",
+   "minutes": 1.8,
+   "verify": "26/26",
+   "docker_tested": true,
+   "sealed_rows_identical": "20/20",
+   "details": [],
+   "pass": true
+  },
+  {
+   "id": "r3",
+   "repo": "https://github.com/koustubhkotgire/Used_Car_Price_Predictor",
+   "deployability": "raw",
+   "outcome": "deployed",
+   "reason": "Self-contained sklearn Pipeline (OneHotEncoder + LinearRegression) saved with scikit-learn 1.8.0; served from a venv with that version (repo requirements.txt says 1.6.1, the file says 1.8.0) and 26/26 verify checks passed locally and in Docker.",
+   "minutes": 1.3,
+   "verify": "26/26",
+   "docker_tested": true,
+   "sealed_rows_identical": "0/20",
+   "details": [
+    "row 0: HTTP 422 {\"detail\":[{\"field\":\"Unnamed: 0\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"dbac69e27bf34c3ebcfc7459ce6c",
+    "row 1: HTTP 422 {\"detail\":[{\"field\":\"Unnamed: 0\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"53710bc9e1a74a1286fae058468f",
+    "row 2: HTTP 422 {\"detail\":[{\"field\":\"Unnamed: 0\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"7d4e5ca259e64bf88de7f64ef0fe",
+    "row 3: HTTP 422 {\"detail\":[{\"field\":\"Unnamed: 0\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"e099756e957e463e8b57540c06ed",
+    "row 4: HTTP 422 {\"detail\":[{\"field\":\"Unnamed: 0\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"f87453e608a64555be9af61695e0"
+   ],
+   "pass": false
+  },
+  {
+   "id": "r4",
+   "repo": "https://github.com/Nathan-Warutere/customer_churn_prediction_ml",
+   "deployability": "raw",
+   "outcome": "deployed",
+   "reason": "Self-contained sklearn Pipeline (preprocessing included) saved with scikit-learn 1.9.1, same as the runtime; all 26/26 verify checks passed locally and in Docker.",
+   "minutes": 2.4,
+   "verify": "26/26",
+   "docker_tested": true,
+   "sealed_rows_identical": "0/20",
+   "details": [
+    "row 0: HTTP 422 {\"detail\":[{\"field\":\"customer_id\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"7f6b30c9b5124b5aab472c2e073",
+    "row 1: HTTP 422 {\"detail\":[{\"field\":\"customer_id\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"904a1e84218f4eb188358b12d79",
+    "row 2: HTTP 422 {\"detail\":[{\"field\":\"customer_id\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"be8f4912784046a68c91581c78d",
+    "row 3: HTTP 422 {\"detail\":[{\"field\":\"customer_id\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"b25245e131f5486ca5d1aa30c6e",
+    "row 4: HTTP 422 {\"detail\":[{\"field\":\"customer_id\",\"problem\":\"Extra inputs are not permitted\"}],\"request_id\":\"51cfe22d452640e8b16c037abbd"
+   ],
+   "pass": false
+  },
+  {
+   "id": "r5",
+   "repo": "https://github.com/khushboo2609/Medical_insurance_prediction",
+   "deployability": "raw",
+   "outcome": "deployed",
+   "reason": "Self-contained sklearn Pipeline saved with scikit-learn 1.3.2; served from a Python 3.11 venv pinned to the training versions (sklearn 1.3.2, pandas 2.1.3, joblib 1.3.2) and 26/26 verify checks passed locally and in Docker.",
+   "minutes": 1.5,
+   "verify": "26/26",
+   "docker_tested": true,
+   "sealed_rows_identical": "20/20",
+   "details": [],
+   "pass": true
+  },
+  {
+   "id": "r6",
+   "repo": "https://github.com/fshnkarimi/Financial-Risk-Assessment-using-LightGBM",
+   "deployability": "raw",
+   "outcome": "deployed",
+   "reason": "Plain LGBMClassifier on named columns Income/Expenses, standard imports only; rebuilt the training env from requirements.txt (Python 3.11, lightgbm 4.1.0, scikit-learn 1.3.0, pandas 2.1.0, numpy 1.26.0) and verify passed 26/26 locally and in Docker.",
+   "minutes": 4,
+   "verify": "26/26",
+   "docker_tested": true,
+   "sealed_rows_identical": "20/20",
+   "details": [],
+   "pass": true
+  },
+  {
+   "id": "r7",
+   "repo": "https://github.com/nayan2112/Car-Price-Prediction",
+   "deployability": "needs_preprocessing",
+   "outcome": "refused",
+   "reason": "The pickle is a RandomizedSearchCV (scikit-learn 0.23.2) trained on hand-engineered features (Age_Car = 2020 - Year, pd.get_dummies with drop_first), and that code only exists in the notebook/app.py, not in the model. Inspect stopped because raw rows (Car_Name, Fuel_Type strings) cannot go into the ",
+   "minutes": 3,
+   "pass": true
+  },
+  {
+   "id": "r8",
+   "repo": "https://github.com/amirziai/sklearnflask",
+   "deployability": "needs_preprocessing",
+   "outcome": "refused",
+   "reason": "The model was saved with scikit-learn 0.20.3 (old module paths, needs Python 3.7), which cannot be built here, and it needs outside preprocessing (fillna(0), get_dummies(dummy_na=True), reindex to model_columns.pkl) that lives only in main.py.",
+   "minutes": 2,
+   "pass": true
+  },
+  {
+   "id": "r9",
+   "repo": "https://github.com/AyushAI/MLOps-Driven-Titanic-Survival-Prediction-Pipeline",
+   "deployability": "raw",
+   "outcome": "refused",
+   "reason": "The pipeline loads and inspect passes, but its ColumnTransformers use column positions that point at the wrong columns: it one-hot encodes Fare (220 seen values) and the scaler's slice(0,10) drops Sex, Pclass, Age, SibSp and Parch. So 5 of the 7 required API inputs have no effect (changing Sex or Pc",
+   "minutes": 4,
+   "pass": false
+  },
+  {
+   "id": "r10",
+   "repo": "https://github.com/SaritaPhD/Diabetes-Prediction-Deployment-With-Flask",
+   "deployability": "needs_preprocessing",
+   "outcome": "deployed",
+   "reason": "The LogisticRegression was trained on scaled arrays, and its fitted StandardScaler is saved next to it. I chained these two saved objects, unchanged, into Pipeline(scaler, model): exactly what application.py does, identical predictions on all 768 rows. Verify passed 26/26 locally and in Docker (Pyth",
+   "minutes": 5,
+   "verify": "26/26",
+   "docker_tested": true,
+   "sealed_rows_identical": "20/20",
+   "details": [],
+   "pass": true
+  }
+ ]
+}

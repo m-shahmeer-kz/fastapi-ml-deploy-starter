@@ -1,0 +1,10 @@
+{
+  "outcome": "deployed",
+  "reason": "Self-contained sklearn Pipeline (preprocessing included) saved with scikit-learn 1.9.1, same as the runtime; all 26/26 verify checks passed locally and in Docker.",
+  "python": "/usr/local/bin/python3",
+  "service": "service",
+  "input": "raw",
+  "minutes": 2.4,
+  "docker": "tested",
+  "handover": "26/26 checks passed incl. Docker (25/25 golden rows identical, non-root, healthcheck). Latency local p50 ~100 ms / p95 ~122 ms (one client, not a load test). Run: pip install -r requirements.txt && uvicorn app.main:app --port 8000, or docker build/run. 10 raw inputs (customer_id dropped as an ID), all required; categories lenient (unknown values accepted with a warning); API key off until API_KEY is set; versions pinned (sklearn 1.9.1, Python 3.13). Not included: TLS, rate limiting, accounts, autoscaling, retraining. Note: requirements.txt in your repo is unpinned (>=); use the generated one."
+}

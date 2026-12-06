@@ -1,0 +1,10 @@
+{
+ "outcome": "refused",
+ "reason": "The pickle is a RandomizedSearchCV (scikit-learn 0.23.2) trained on hand-engineered features (Age_Car = 2020 - Year, pd.get_dummies with drop_first), and that code only exists in the notebook/app.py, not in the model. Inspect stopped because raw rows (Car_Name, Fuel_Type strings) cannot go into the model, and the skill forbids re-implementing preprocessing.",
+ "python": "/tmp/blind/deploy/r7/.mldeploy/venv/bin/python",
+ "service": "",
+ "input": "raw",
+ "minutes": 3,
+ "docker": "not tested",
+ "handover": "Not deployed. Your model expects 8 already-engineered numbers in a fixed order, but the preprocessing lives in the notebook. Move it into a .py module (e.g. a transformer that computes car age from Year, using a configurable reference year instead of the hard-coded 2020, and fixed one-hot columns Fuel_Type_Diesel/Petrol, Seller_Type_Individual, Transmission_Manual). Build Pipeline([preprocess, best RandomForest]), fit it on the raw columns of car_data1.csv and joblib.dump the whole Pipeline. Then send that file plus the module, and it can be deployed with raw inputs. I built a matching env (Python 3.8, sklearn 0.23.2, numpy 1.19.1, pandas 1.1.1) in .mldeploy/venv."
+}

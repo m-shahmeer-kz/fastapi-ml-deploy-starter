@@ -1,0 +1,10 @@
+{
+ "outcome": "deployed",
+ "reason": "Plain LGBMClassifier on named columns Income/Expenses, standard imports only; rebuilt the training env from requirements.txt (Python 3.11, lightgbm 4.1.0, scikit-learn 1.3.0, pandas 2.1.0, numpy 1.26.0) and verify passed 26/26 locally and in Docker.",
+ "python": "/tmp/blind/deploy/r6/.mldeploy/venv/bin/python",
+ "service": "service",
+ "input": "raw",
+ "minutes": 4,
+ "docker": "tested",
+ "handover": "26/26 checks passed incl. Docker (p50 4.5 ms / p95 6.0 ms, one local client, not a load test). Inputs: Income and Expenses (numbers, both required); output High/Low/Medium. API key is off until API_KEY is set. Important: the training labels come from scripts/generate_data.py, which picks Risk Preference at random (np.random.choice), so the model has nothing real to learn (55% accuracy on its 20-row test split). The service reproduces the model exactly, but don't use its outputs for real decisions until you retrain on real data. The file is named _xgb but holds a LightGBM model. No TLS, rate limiting or autoscaling included."
+}

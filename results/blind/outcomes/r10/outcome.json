@@ -1,0 +1,10 @@
+{
+ "outcome": "deployed",
+ "reason": "The LogisticRegression was trained on scaled arrays, and its fitted StandardScaler is saved next to it. I chained these two saved objects, unchanged, into Pipeline(scaler, model): exactly what application.py does, identical predictions on all 768 rows. Verify passed 26/26 locally and in Docker (Python 3.11, sklearn 1.2.2).",
+ "python": "/tmp/blind/deploy/r10/.mldeploy/venv/bin/python",
+ "service": "service",
+ "input": "raw",
+ "minutes": 5,
+ "docker": "tested",
+ "handover": "26/26 checks passed incl. Docker (p50 6.4 ms / p95 7.9 ms, one local client, not a load test). The served file is Model/diabetes_pipeline.joblib, which is your saved standardScalar.pkl followed by your saved modelForPrediction.pkl, with nothing refit. Inputs: the 8 raw columns, all required. Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin and Age are integers as in the dataset (decimals are rejected with 422). Known issue, also present in your Flask app: the notebook replaced 0 in Glucose/BP/SkinThickness/Insulin/BMI with column means before training, but serving does not. Predictions differ on ~1.8% of rows; move that step into the Pipeline and re-save to fix it. API key is off until API_KEY is set. Health data: put TLS in front. No TLS, rate limiting or autoscaling included."
+}

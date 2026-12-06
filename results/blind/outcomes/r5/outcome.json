@@ -1,0 +1,10 @@
+{
+  "outcome": "deployed",
+  "reason": "Self-contained sklearn Pipeline saved with scikit-learn 1.3.2; served from a Python 3.11 venv pinned to the training versions (sklearn 1.3.2, pandas 2.1.3, joblib 1.3.2) and 26/26 verify checks passed locally and in Docker.",
+  "python": "/tmp/blind/deploy/r5/.mldeploy/venv/bin/python",
+  "service": "service",
+  "input": "raw",
+  "minutes": 1.5,
+  "docker": "tested",
+  "handover": "26/26 checks passed incl. Docker (25/25 golden rows identical). Latency local p50 ~11 ms / p95 ~13 ms (one client, not a load test). Run with Python 3.11: pip install -r requirements.txt && uvicorn app.main:app --port 8000, or docker build/run. 6 raw inputs (age, sex, bmi, children, smoker, region), all required; categories lenient with warnings; API key off until API_KEY set; pinned to sklearn 1.3.2 / Python 3.11 - upgrading means re-saving and re-verifying. Not included: TLS, rate limiting, accounts, autoscaling, retraining."
+}

@@ -1,0 +1,10 @@
+{
+  "outcome": "deployed",
+  "reason": "XGBRegressor trained directly on the 6 raw DataFrame columns (no preprocessing needed); xgboost 3.4.1 read from the saved booster and pinned, 26/26 verify checks passed locally and in Docker.",
+  "python": "/tmp/blind/deploy/r2/.mldeploy/venv/bin/python",
+  "service": "service",
+  "input": "raw",
+  "minutes": 1.8,
+  "docker": "tested",
+  "handover": "26/26 checks passed incl. Docker (25/25 golden rows identical). Latency local p50 ~5 ms / p95 ~6 ms (one client, not a load test). Inputs: Area_sqft, Bedrooms, Bathrooms, Floors, Age_years, Parking - all required integers (the sample has integers only, so a fractional area such as 1250.5 is rejected with 422; your CLI accepted floats). Output in lakhs. xgboost 3.4.1 pinned (taken from the model file; your requirements.txt is unpinned). Caveat: the model was trained on 20 of 26 rows - expect weak accuracy outside the sample ranges; out-of-range inputs are accepted but flagged in warnings. API key off until API_KEY set. Not included: TLS, rate limiting, accounts, autoscaling, retraining."
+}
