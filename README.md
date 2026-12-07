@@ -8,7 +8,7 @@ from the model itself, Docker (non-root, healthcheck, pinned versions), tests, h
 Prometheus metrics. Then it proves the result: the API must return exactly the predictions the model gives in your notebook,
 reject bad input, and do the same inside the container.
 
-**[Get it on Agensi ($9.99)](https://www.agensi.io/creators/muhammad-shahmeer)** · **[Results page](https://m-shahmeer-kz.github.io/fastapi-ml-deploy-starter/)**
+**[Get it on Agensi ($9.99)](https://www.agensi.io/skills/fastapi-ml-deploy-starter-from-trained-model-to-tested-api)** · **[Results page](https://m-shahmeer-kz.github.io/fastapi-ml-deploy-starter/)**
 
 This repository is the public showcase: true test results, the blind-test selection log, every outcome, the scoring script,
 and an example of a generated service. The skill itself is sold on Agensi.
